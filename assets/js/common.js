@@ -209,6 +209,7 @@ const ICONOS_PRODUCTO = {
   'porterias': _pg('<path d="M3 20V6h18v14M3 6l3 4h12l3-4M6 10v10M18 10v10"/>'),
   'redes-para-porterias': _pg('<path d="M8 3.5l4-2 4 2v4l-4 2-4-2zM4 11.5l4-2 4 2v4l-4 2-4-2zM12 11.5l4-2 4 2v4l-4 2-4-2z"/>'),
   'redes-deportivas': _pg('<circle cx="12" cy="12" r="8.5"/><path d="M12 3.5c-2.5 3-2.5 14 0 17M3.8 10c4-1 12.4-1 16.4 0M5 16.5c4.5-2 9.5-2 14 0"/>'),
+  'redes-de-basquetbol': _pg('<circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5v17M6 6c3 3 3 9 0 12M18 6c-3 3-3 9 0 12"/>'),
   'baloneras': _pg('<path d="M7 7h10l2 13H5zM9 7a3 3 0 016 0M7.5 12h9M8 16h8"/>'),
   'jaulas-bateo': _pg('<path d="M5 19L17 7c1.5-1.5 3-1 3-1s.5 1.5-1 3L7 21zM4 20l2 2"/><circle cx="7" cy="6" r="2.5"/>'),
   'redes-de-proteccion': _pg('<path d="M12 3l8 3v6c0 4.5-3.5 7.5-8 9-4.5-1.5-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-4.5"/>'),
@@ -311,6 +312,7 @@ function esUrl(t){ return typeof t === 'string' && /^https?:\/\/|^(\.\.\/)?asset
 const PAGINA_CATEGORIA = {
   'redes-perimetrales':'productos/redes-perimetrales.html',
   'redes-deportivas':'productos/redes-deportivas.html',
+  'redes-de-basquetbol':'productos/redes-de-basquetbol.html',
   'porterias':'productos/porterias.html',
   'redes-para-porterias':'productos/redes-para-porterias.html',
   'redes-de-proteccion':'productos/redes-de-proteccion.html',
