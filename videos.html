@@ -10,7 +10,7 @@
 <link rel="icon" type="image/png" sizes="192x192" href="/assets/img/icono-192.png?v=3">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=3">
 <title>Videos de instalación de redes deportivas | Redes Deportivas RC</title>
-<meta name="description" content="Videos de instalaciones, fabricación y proyectos de Grupo RC."
+<meta name="description" content="Videos de instalaciones, fabricación y proyectos de Grupo RC.">
 <meta property="og:type" content="website">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
 <meta property="og:locale" content="es_MX">
@@ -43,37 +43,31 @@
   </div>
 </section>
 
-<section class="franja">
+<div id="cont-videos-yt">
+  <div data-videos-yt="instalar-red-perimetral,pruebas-red-perimetral" data-ojo="Redes perimetrales" data-titulo="Instalación y pruebas"></div>
+  <div data-videos-yt="porterias-4-tamanos,porteria-mini,porteria-infantil,porteria-juvenil,porteria-microbio" data-ojo="Porterías" data-titulo="Cómo armar tu portería" data-fondo="var(--hueso)"></div>
+  <div data-videos-yt="cordon-60-filamentos" data-ojo="Fabricación" data-titulo="Así hacemos nuestras redes"></div>
+</div>
+
+<section class="franja" id="mas-videos">
   <div class="envolvente">
-    <div class="grid-cards g3" id="cont-videos"></div>
+    <div class="banner-ancho">
+      <div><h2>Mira todos nuestros videos</h2><p>Instalaciones, fabricación y proyectos reales. Publicamos en YouTube y en Facebook.</p></div>
+      <div style="display:flex;gap:12px;flex-wrap:wrap;" id="botones-canales"></div>
+    </div>
   </div>
 </section>
 
 <div id="site-footer"></div>
 <script src="assets/js/data.js?v=20261130b"></script>
 <script src="assets/js/common.js?v=20261130a"></script>
+<script src="assets/js/videos-youtube.js?v=20261208a"></script>
 <script>
   renderHeader('videos');
   renderFooter();
-  // Mientras no haya videos con liga real, se manda a los canales donde ya están publicados.
-  const videosReales = VIDEOS.filter(v=>v.url);
-  if(!videosReales.length){
-    document.getElementById('cont-videos').outerHTML = `
-      <div class="banner-ancho">
-        <div><h2>Mira nuestros videos</h2><p>Instalaciones, fabricación y proyectos reales. Publicamos en YouTube y en Facebook.</p></div>
-        <div style="display:flex;gap:12px;flex-wrap:wrap;">
-          <a href="${EMPRESA.redes.youtube}" target="_blank" rel="noopener" class="btn btn-azul">Ver en YouTube</a>
-          <a href="${EMPRESA.redes.facebook}" target="_blank" rel="noopener" class="btn btn-blanco">Ver en Facebook</a>
-        </div>
-      </div>`;
-  }else document.getElementById('cont-videos').innerHTML = videosReales.map(v=>`
-    <div>
-      <div style="position:relative;border-radius:14px;overflow:hidden;">
-        <div class="foto-ph oscuro" style="min-height:200px;"><span>${v.titulo}</span></div>
-        <div style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:56px;height:56px;border-radius:50%;background:rgba(255,255,255,.94);display:flex;align-items:center;justify-content:center;">▶</div>
-      </div>
-      <p style="margin-top:10px;font-size:.82rem;color:var(--gris);">${v.categoria}</p>
-    </div>`).join('');
+  document.getElementById('botones-canales').innerHTML = `
+    <a href="${EMPRESA.redes.youtube}" target="_blank" rel="noopener" class="btn btn-azul">Ver en YouTube</a>
+    <a href="${EMPRESA.redes.facebook}" target="_blank" rel="noopener" class="btn btn-blanco">Ver en Facebook</a>`;
 </script>
 </body>
 </html>
