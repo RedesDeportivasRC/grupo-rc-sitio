@@ -263,7 +263,7 @@ const BLOG_POSTS = BLOG_TODOS
 // tipo = sección de recursos.html (#perimetral, #porteria, #general). El bot de Mensajes
 // manda la liga directo a la sección: redesdeportivasrc.com/recursos.html#perimetral
 const RECURSOS_SECCIONES = [
-  { tipo:'perimetral', titulo:'Red perimetral', texto:'Ficha técnica por abertura y pruebas de laboratorio del material.' },
+  { tipo:'perimetral', titulo:'Red perimetral', texto:'Ficha técnica por abertura. Tenemos pruebas de nuestras redes: pídelas por WhatsApp y te las compartimos.' },
   { tipo:'porteria', titulo:'Redes de portería', texto:'Especificaciones de la red hexagonal para portería.' },
   { tipo:'general', titulo:'Catálogo y guías', texto:'Documentos generales para antes de cotizar.' },
 ];
@@ -272,7 +272,6 @@ const RECURSOS = [
   { tipo:'perimetral', slug:'ficha-perimetral-3', nombre:'Ficha técnica — Red perimetral 3"', descripcion:'Rombo de 3", cordón calibre 18 alquitranado.', archivo:'assets/docs/ficha-red-perimetral-3-pulgadas.pdf', categoria:'Ficha técnica' },
   { tipo:'perimetral', slug:'ficha-perimetral-2', nombre:'Ficha técnica — Red perimetral 2"', descripcion:'Rombo de 2", cordón calibre 18 alquitranado.', archivo:'assets/docs/ficha-red-perimetral-2-pulgadas.pdf', categoria:'Ficha técnica' },
   { tipo:'perimetral', slug:'ficha-perimetral-1', nombre:'Ficha técnica — Red perimetral 1"', descripcion:'Rombo de 1", cordón calibre 18 alquitranado.', archivo:'assets/docs/ficha-red-perimetral-1-pulgada.pdf', categoria:'Ficha técnica' },
-  { tipo:'perimetral', slug:'pruebas-resistencia', nombre:'Pruebas de resistencia de laboratorio', descripcion:'Informe de laboratorio textil acreditado: tracción, flamabilidad y resistencia al sol.', archivo:'assets/docs/pruebas-resistencia-red-perimetral.pdf', categoria:'Pruebas' },
   { tipo:'porteria', slug:'ficha-tecnica-red-hexagonal', nombre:'Ficha técnica — Red hexagonal para portería', descripcion:'Poliéster trenzado, ~60 filamentos, tejido colmena.', archivo:'[PLACEHOLDER — subir PDF]', categoria:'Ficha técnica' },
   { tipo:'general', slug:'catalogo-general', nombre:'Catálogo general', descripcion:'Todos nuestros productos y medidas en un solo documento.', archivo:'[PLACEHOLDER — subir PDF]', categoria:'Catálogo' },
   { tipo:'general', slug:'manual-instalacion', nombre:'Manual de instalación', descripcion:'Guía paso a paso para instalar tu red perimetral.', archivo:'[PLACEHOLDER — subir PDF]', categoria:'Manual' },

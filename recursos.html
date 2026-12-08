@@ -46,11 +46,17 @@
 <div id="cont-recursos"></div>
 
 <div id="site-footer"></div>
-<script src="assets/js/data.js?v=20261130b"></script>
+<script src="assets/js/data.js?v=20261208a"></script>
 <script src="assets/js/common.js?v=20261130a"></script>
+<script src="assets/js/videos-youtube.js?v=20261208a"></script>
 <script>
   renderHeader('recursos');
   renderFooter();
+  // Videos de YouTube por sección (se muestran solos cuando ya están publicados; ver videos-youtube.js).
+  const VIDEOS_POR_SECCION = {
+    perimetral: 'instalar-red-perimetral,pruebas-red-perimetral',
+    porteria: 'porterias-4-tamanos,porteria-mini,porteria-infantil,porteria-juvenil,porteria-microbio,cordon-60-filamentos',
+  };
   // Una sección por tipo de red, con ancla (#perimetral, #porteria, #general) para mandar la liga directa.
   document.getElementById('cont-recursos').innerHTML = RECURSOS_SECCIONES.map(sec => `
     <section class="franja seccion-recursos" id="${sec.tipo}" style="scroll-margin-top:80px;">
@@ -58,8 +64,10 @@
         <h2>${sec.titulo}</h2>
         <p style="color:var(--gris);margin:4px 0 18px;">${sec.texto}</p>
         <div class="grid-cards g2">${RECURSOS.filter(r => r.tipo === sec.tipo).map(renderResourceCard).join('')}</div>
+        ${VIDEOS_POR_SECCION[sec.tipo] ? `<div data-videos-yt="${VIDEOS_POR_SECCION[sec.tipo]}" data-estilo="suelto" data-titulo="Videos"></div>` : ''}
       </div>
     </section>`).join('');
+  pintarVideosYT();
   if (location.hash) { const el = document.querySelector(location.hash); if (el) el.scrollIntoView(); }
 </script>
 </body>
