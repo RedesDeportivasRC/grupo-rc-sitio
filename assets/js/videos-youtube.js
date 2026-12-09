@@ -20,12 +20,12 @@ const VIDEOS_YT = {
     texto: 'Mini, infantil, juvenil y microbio: así te llegan y cómo se instala cada una.',
   },
   'porteria-infantil': {
-    id: '', desde: '', duracion: 'PT2M30S',
+    id: 'pxmEtTSFjic', desde: '2026-12-07T18:00:00-06:00', duracion: 'PT2M30S',
     titulo: 'Cómo armar una portería infantil y ponerle la red',
     texto: 'Portería infantil 1.50 × 1.00 m, paso a paso.',
   },
   'porteria-juvenil': {
-    id: '', desde: '', duracion: 'PT2M11S',
+    id: 'UJyEiXQYGiw', desde: '2026-12-08T18:00:00-06:00', duracion: 'PT2M11S',
     titulo: 'Cómo armar una portería juvenil y ponerle la red',
     texto: 'Portería juvenil 2.00 × 1.50 m, paso a paso.',
   },
@@ -35,9 +35,14 @@ const VIDEOS_YT = {
     texto: 'Portería microbio 3.20 × 1.80 m, paso a paso.',
   },
   'porteria-mini': {
-    id: '', desde: '', duracion: 'PT1M56S',
+    id: 'mb1RIFruIsw', desde: '2026-12-03T18:00:00-06:00', duracion: 'PT3M34S',
     titulo: 'Cómo poner la red a una portería mini',
     texto: 'Portería mini 0.75 × 0.50 m, paso a paso.',
+  },
+  'cancion-oficial': {
+    id: 'kRNfX8MkBnw', desde: '2026-11-19T20:00:00-06:00', duracion: '',
+    titulo: 'Grupo RC – Que siga el juego (video oficial)',
+    texto: 'Nuestra canción oficial.',
   },
   'cordon-60-filamentos': {
     id: '', desde: '', duracion: 'PT1M16S',
