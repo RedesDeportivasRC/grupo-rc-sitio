@@ -20,12 +20,12 @@ const VIDEOS_YT = {
     texto: 'Mini, infantil, juvenil y microbio: así te llegan y cómo se instala cada una.',
   },
   'porteria-infantil': {
-    id: '', desde: '', duracion: 'PT2M30S',
+    id: 'pxmEtTSFjic', desde: '2026-12-07T18:00:00-06:00', duracion: 'PT2M30S',
     titulo: 'Cómo armar una portería infantil y ponerle la red',
     texto: 'Portería infantil 1.50 × 1.00 m, paso a paso.',
   },
   'porteria-juvenil': {
-    id: '', desde: '', duracion: 'PT2M11S',
+    id: 'UJyEiXQYGiw', desde: '2026-12-08T18:00:00-06:00', duracion: 'PT2M11S',
     titulo: 'Cómo armar una portería juvenil y ponerle la red',
     texto: 'Portería juvenil 2.00 × 1.50 m, paso a paso.',
   },
@@ -35,7 +35,7 @@ const VIDEOS_YT = {
     texto: 'Portería microbio 3.20 × 1.80 m, paso a paso.',
   },
   'porteria-mini': {
-    id: '', desde: '', duracion: 'PT1M56S',
+    id: 'mb1RIFruIsw', desde: '', duracion: '',
     titulo: 'Cómo poner la red a una portería mini',
     texto: 'Portería mini 0.75 × 0.50 m, paso a paso.',
   },
@@ -112,6 +112,8 @@ const VIDEOS_YT = {
     const claves = (cont.dataset.videosYt || '').split(',').map(s => s.trim()).filter(Boolean);
     const vids = claves.map(k => VIDEOS_YT[k]).filter(listo);
     if (!vids.length) { cont.hidden = true; return; }
+    // data-quita: lo que este bloque sustituye cuando ya hay video (p. ej. el video genérico de la ficha)
+    if (cont.dataset.quita) document.querySelectorAll(cont.dataset.quita).forEach(el => el.remove());
     vids.forEach(marcar);
     const titulo = esc(cont.dataset.titulo || (vids.length > 1 ? 'Videos' : 'Video'));
     const ojo = cont.dataset.ojo ? `<span class="ojo">${esc(cont.dataset.ojo)}</span>` : '';
