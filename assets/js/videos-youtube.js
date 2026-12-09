@@ -117,6 +117,8 @@ const VIDEOS_YT = {
     const claves = (cont.dataset.videosYt || '').split(',').map(s => s.trim()).filter(Boolean);
     const vids = claves.map(k => VIDEOS_YT[k]).filter(listo);
     if (!vids.length) { cont.hidden = true; return; }
+    // data-quita: lo que este bloque sustituye cuando ya hay video (p. ej. el video genérico de la ficha)
+    if (cont.dataset.quita) document.querySelectorAll(cont.dataset.quita).forEach(el => el.remove());
     vids.forEach(marcar);
     const titulo = esc(cont.dataset.titulo || (vids.length > 1 ? 'Videos' : 'Video'));
     const ojo = cont.dataset.ojo ? `<span class="ojo">${esc(cont.dataset.ojo)}</span>` : '';
