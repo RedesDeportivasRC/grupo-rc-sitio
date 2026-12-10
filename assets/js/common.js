@@ -47,9 +47,10 @@ function renderHeader(activo){
           <a href="${base}galeria.html" class="${activo==='galeria'?'activo':''}">Galería</a>
           <a href="${base}eventos.html" class="${activo==='eventos'?'activo':''}">Eventos</a>
           <a href="${base}blog.html" class="${activo==='blog'?'activo':''}">Blog</a>
+          <a href="${base}videos.html" class="${activo==='videos'?'activo':''}">Videos</a>
           <div class="nav-menu">
             <a href="${base}recursos.html" class="${activo==='recursos'?'activo':''}">Recursos <span class="flechita">▾</span></a>
-            <div class="nav-sub"><a href="${base}recursos.html">Descargas</a><a href="${base}videos.html">Videos</a><a href="${base}clientes.html">Proyectos</a><a href="${base}contacto.html">Contacto</a></div>
+            <div class="nav-sub"><a href="${base}recursos.html">Descargas</a><a href="${base}clientes.html">Proyectos</a><a href="${base}contacto.html">Contacto</a></div>
           </div>
           <a href="${base}nosotros.html" class="${activo==='nosotros'?'activo':''}">Nosotros</a>
         </nav>
@@ -85,9 +86,10 @@ function renderHeader(activo){
         <a href="${base}galeria.html" class="mm-item">Galería</a>
         <a href="${base}eventos.html" class="mm-item">Eventos</a>
         <a href="${base}blog.html" class="mm-item">Blog</a>
+        <a href="${base}videos.html" class="mm-item">Videos</a>
         <div class="mm-grupo">
           <div class="mm-fila"><a href="${base}recursos.html" class="mm-item">Recursos</a><button type="button" class="mm-flecha" aria-label="Ver recursos" aria-expanded="false"></button></div>
-          <div class="mm-lista"><a href="${base}recursos.html" class="mm-sub">Descargas</a><a href="${base}videos.html" class="mm-sub">Videos</a><a href="${base}clientes.html" class="mm-sub">Proyectos</a></div>
+          <div class="mm-lista"><a href="${base}recursos.html" class="mm-sub">Descargas</a><a href="${base}clientes.html" class="mm-sub">Proyectos</a></div>
         </div>
         <a href="${base}nosotros.html" class="mm-item">Nosotros</a>
         <a href="${base}contacto.html" class="btn btn-azul mm-cta">Cotiza / Contacto</a>
