@@ -30,12 +30,13 @@ const VIDEOS_YT = {
     texto: 'Portería juvenil 2.00 × 1.50 m, paso a paso.',
   },
   'porteria-microbio': {
-    id: '', desde: '2026-12-14T18:00:00-06:00', duracion: 'PT1M54S',
+    id: '3v1Bwb2MNVE', desde: '2026-12-14T18:00:00-06:00', duracion: 'PT1M54S', // fecha por confirmar con Reinier
     titulo: 'Cómo armar una portería microbio y ponerle la red',
     texto: 'Portería microbio 3.20 × 1.80 m, paso a paso.',
   },
   'porteria-mini': {
-    id: 'mb1RIFruIsw', desde: '2026-12-03T18:00:00-06:00', duracion: 'PT3M34S',
+    id: '-KtWVRrd2Rw', desde: '2026-12-14T18:00:00-06:00', duracion: 'PT1M56S', // fecha por confirmar con Reinier
+    // La versión del 3-dic (mb1RIFruIsw) queda No listada: no usarla.
     titulo: 'Cómo poner la red a una portería mini',
     texto: 'Portería mini 0.75 × 0.50 m, paso a paso.',
   },
@@ -62,7 +63,13 @@ const VIDEOS_YT = {
 };
 
 (function () {
-  const listo = v => v && /^[\w-]{11}$/.test(v.id) && (!v.desde || Date.now() >= Date.parse(v.desde));
+  const publicado = v => v && /^[\w-]{11}$/.test(v.id) && (!v.desde || Date.now() >= Date.parse(v.desde));
+  // Si el video nuevo aún no se estrena, se usa su `respaldo` (versión anterior ya publicada).
+  for (const k in VIDEOS_YT) {
+    const v = VIDEOS_YT[k];
+    if (!publicado(v) && v.respaldo && publicado(v.respaldo)) Object.assign(v, v.respaldo);
+  }
+  const listo = publicado;
 
   const css = `
 .vyt-franja{padding:56px 0;}
