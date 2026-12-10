@@ -118,6 +118,9 @@
   </div>
 </section>
 
+<!-- VIDEOBLOG (assets/js/videos-youtube.js: los 3 más recientes ya estrenados) -->
+<div data-videos-yt="ultimos:3" data-ojo="Videoblog" data-titulo="Aprende en video" data-sub="Cómo armar tu portería, cómo instalar una red perimetral y cómo hacemos nuestras redes." data-boton="Ver todos los videos" data-con-cat="1" data-fondo="var(--claro)"></div>
+
 <!-- CLIENTES SATISFECHOS (comentarios reales de Facebook y Google → TESTIMONIOS en data.js) -->
 <section class="franja-chica" style="background:var(--azul-osc);" id="seccion-testimonios">
   <div class="envolvente">
@@ -185,7 +188,8 @@
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="assets/js/data.js?v=20261208c"></script>
-<script src="assets/js/common.js?v=20261130a"></script>
+<script src="assets/js/common.js?v=20261210a"></script>
+<script src="assets/js/videos-youtube.js?v=20261210c"></script>
 <script>
   document.getElementById('ci-telefono').addEventListener('input', (e)=>{
     e.target.value = e.target.value.replace(/\D/g,'').slice(0,10);
