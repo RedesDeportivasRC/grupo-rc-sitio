@@ -15,7 +15,7 @@
  */
 const VIDEOS_YT = {
   'porterias-4-tamanos': {
-    id: '', desde: '', duracion: 'PT6M53S',
+    id: 'jQ_-Cp1-AHY', desde: '2026-12-11T18:00:00-06:00', duracion: 'PT6M53S',
     titulo: 'Porterías para niños y jóvenes: 4 tamaños y cómo instalar cada una',
     texto: 'Mini, infantil, juvenil y microbio: así te llegan y cómo se instala cada una.',
   },
@@ -46,17 +46,17 @@ const VIDEOS_YT = {
     texto: 'Nuestra canción oficial.',
   },
   'cordon-60-filamentos': {
-    id: '', desde: '', duracion: 'PT1M16S',
+    id: 'GROKIrPrefk', desde: '2026-12-13T18:00:00-06:00', duracion: 'PT1M16S',
     titulo: 'Así se hace el cordón de nuestras redes de portería',
     texto: 'Hilo 100% poliéster, trenzado de 60 filamentos.',
   },
   'pruebas-red-perimetral': {
-    id: '', desde: '', duracion: 'PT1M52S',
+    id: 'kW9FJn8NpJg', desde: '2026-12-12T18:00:00-06:00', duracion: 'PT1M52S',
     titulo: 'Ponemos a prueba nuestra red perimetral: fuego e impacto',
     texto: 'Nailon calibre 18 alquitranado, puesto a prueba.',
   },
   'instalar-red-perimetral': {
-    id: '', desde: '2026-12-15T18:00:00-06:00', duracion: '',
+    id: '5vskumwwvzk', desde: '2026-12-15T18:00:00-06:00', duracion: '',
     titulo: 'Cómo instalar una red perimetral',
     texto: 'Paso a paso, y los errores más comunes al instalarla.',
   },
