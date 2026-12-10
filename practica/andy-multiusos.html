@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Cliente buena onda · Cancha de usos múltiples</title>
+<!-- Práctica interna para entrenar a Redi (bot de Mensajes). Andy contesta como lo haría en WhatsApp; al final copia sus respuestas. No guarda nada en servidor (solo en el celular, por si se cierra). -->
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:#0b141a;display:flex;justify-content:center}
+.app{width:100%;max-width:520px;height:100dvh;display:flex;flex-direction:column;background:#efeae2;position:relative}
+.app::before{content:'';position:absolute;inset:0;opacity:.06;background-image:radial-gradient(#000 1px,transparent 1px);background-size:18px 18px;pointer-events:none}
+header{background:#008069;color:#fff;display:flex;align-items:center;gap:12px;padding:10px 14px;padding-top:max(10px,env(safe-area-inset-top));z-index:2}
+header .atras{font-size:22px;opacity:.9}
+.av{width:42px;height:42px;border-radius:50%;object-fit:cover;flex-shrink:0}
+header b{display:block;font-size:17px;font-weight:600}
+header small{font-size:13px;opacity:.85}
+#chat{flex:1;overflow-y:auto;padding:12px 10px 8px;position:relative;z-index:1;display:flex;flex-direction:column;gap:4px}
+.burbuja{max-width:82%;padding:7px 9px 5px;border-radius:8px;font-size:15.5px;line-height:1.35;position:relative;box-shadow:0 1px .5px rgba(11,20,26,.13);white-space:pre-wrap;word-wrap:break-word}
+.burbuja .hora{display:block;text-align:right;font-size:11px;color:#667781;margin-top:2px}
+.in{background:#fff;align-self:flex-start;border-top-left-radius:0}
+.out{background:#d9fdd3;align-self:flex-end;border-top-right-radius:0}
+.out .hora::after{content:' ✓✓';color:#53bdeb}
+.sistema{align-self:center;background:#fff3c4;color:#54656f;font-size:13px;padding:6px 12px;border-radius:8px;text-align:center;max-width:90%;margin:8px 0;box-shadow:0 1px .5px rgba(11,20,26,.13)}
+.fecha{align-self:center;background:#fff;color:#54656f;font-size:12.5px;padding:5px 12px;border-radius:8px;margin:6px 0;box-shadow:0 1px .5px rgba(11,20,26,.13)}
+.escribiendo{align-self:flex-start;background:#fff;border-radius:8px;border-top-left-radius:0;padding:10px 14px;display:flex;gap:4px}
+.escribiendo i{width:7px;height:7px;border-radius:50%;background:#8696a0;animation:b 1.2s infinite}
+.escribiendo i:nth-child(2){animation-delay:.2s}.escribiendo i:nth-child(3){animation-delay:.4s}
+@keyframes b{0%,60%,100%{opacity:.3;transform:translateY(0)}30%{opacity:1;transform:translateY(-3px)}}
+footer{display:flex;align-items:flex-end;gap:8px;padding:8px;padding-bottom:max(8px,env(safe-area-inset-bottom));z-index:2}
+textarea{flex:1;resize:none;border:0;border-radius:22px;padding:11px 16px;font:inherit;font-size:16px;max-height:140px;outline:none;background:#fff}
+button.enviar{width:48px;height:48px;border-radius:50%;border:0;background:#00a884;color:#fff;font-size:20px;flex-shrink:0;cursor:pointer}
+button.enviar:disabled{opacity:.5}
+.final{align-self:center;background:#fff;border-radius:12px;padding:16px;margin:10px 0;text-align:center;max-width:92%;box-shadow:0 1px 3px rgba(0,0,0,.15)}
+.final b{display:block;margin-bottom:6px}
+.final button{margin-top:10px;background:#00a884;color:#fff;border:0;border-radius:20px;padding:11px 18px;font-size:15px;font-weight:600;cursor:pointer}
+.final .sec{background:#fff;color:#008069;border:1px solid #008069;margin-left:6px}
+</style>
+</head>
+<body>
+<div class="app">
+  <header><span class="atras">←</span><img class="av" src="avatar.jpg" alt=""><div><b>Cliente buena onda</b><small id="estado">en línea</small></div></header>
+  <div id="chat"></div>
+  <footer><textarea id="txt" rows="1" placeholder="Mensaje"></textarea><button class="enviar" id="btn" aria-label="Enviar">➤</button></footer>
+</div>
+<script>
+// Guion: cada paso es lo que escribe el cliente (o una nota del sistema) y el tema que queremos aprender de Andy.
+const GUION = [
+  {tema:'Saludo, cancha de usos múltiples', cliente:['¡Hola! Buenas tardes 👋','Estamos arreglando una cancha de usos múltiples y necesitamos varias cosas: redes de básquet, red de voleibol y redes para las porterías','¿Me pueden cotizar todo?']},
+  {tema:'Básquet: solo red o aro con red', cliente:['Tenemos 2 tableros','Los aros están medio oxidados, ¿me conviene cambiar el aro o nada más la red?']},
+  {tema:'Básquet: aro, tablero y ganchos', cliente:['¿El aro que venden le queda a cualquier tablero?','¿Y trae la tornillería?']},
+  {tema:'Básquet: red de cadena', cliente:['Una pregunta, ¿tienen redes de cadena? Es que aquí se las roban o las rompen 😅']},
+  {tema:'Envío de canastas', sistema:'🚚 Pidió las 2 canastas (aro + red) con envío a Guadalajara. ¿Cuánto le cobrarías de envío y cómo lo calculas? (Escríbelo como nota para Reinier: todavía no hemos mandado una canasta)'},
+  {tema:'Voleibol: medida', cliente:['Para el voleibol, la cancha es la misma de básquet','Los postes están como a 10 metros uno del otro, ¿de qué medida me recomiendas la red?']},
+  {tema:'Voleibol: qué incluye y cómo se tensa', cliente:['¿La red trae su cuerda o cable para tensarla?','¿Y venden los postes?']},
+  {tema:'Voleibol: stock (la de 9.2 m)', sistema:'📦 Tienes en existencia redes de 9.5 m (blancas y de colores) y una de colores de 9.2 m que solo le falta el forro. Él dijo que sus postes están a 10 m. ¿Cuál le ofreces y cómo se lo dices?'},
+  {tema:'Voleibol: colores y forro', cliente:['Me gustaría de colores, con los colores de la escuela: azul y amarillo','¿Se puede?']},
+  {tema:'Voleibol: nombre en la red', cliente:['¿Y le pueden poner el nombre de la escuela? "Benito Juárez"']},
+  {tema:'Porterías de fútbol rápido', cliente:['Ahora las porterías: son de fútbol rápido, miden 3 de ancho por 2 de alto','No tienen fondo, son de esas que el tubo va pegado a la pared 🤔']},
+  {tema:'Portería con tablero de básquet', cliente:['Otra cosa, ¿ustedes hacen las porterías que traen el tablero de básquet arriba?']},
+  {tema:'Todo en una sola cotización', sistema:'📄 Ya tienes todo: 2 canastas, 1 red de voleibol y el par de redes de portería. ¿Le mandas UNA cotización con todo o una por producto? ¿El envío se cobra junto o por separado? Escribe cómo se lo mandas.'},
+  {tema:'Descuento por paquete', cliente:['Si les compro todo junto, ¿me hacen algún descuento?']},
+  {tema:'Escuela / municipio: factura y forma de pago', cliente:['Es para una escuela, lo paga el comité de padres (o a veces el municipio)','¿Facturan? ¿Y aceptan pagar cuando llegue el material?']},
+  {tema:'Tiempos de todo junto', cliente:['Lo queremos para la inauguración, en 3 semanas','¿Les da tiempo de todo?']},
+  {tema:'Instalación', cliente:['Si fuera aquí en Mérida, ¿ustedes instalan las canastas y la de voleibol?']},
+  {tema:'Otro producto que no sabemos ofrecer', sistema:'💡 ¿Hay algún producto (o pregunta de clientes) que Redi debería saber ofrecer y no te pregunté? Escríbelo como se lo dirías a un cliente.'},
+];
+const CLAVE='practica-andy-multiusos-v1';
+let estado = JSON.parse(localStorage.getItem(CLAVE)||'null') || {paso:0, respuestas:[]};
+const chat=document.getElementById('chat'), txt=document.getElementById('txt'), btn=document.getElementById('btn'), est=document.getElementById('estado');
+const hora=()=>new Date().toLocaleTimeString('es-MX',{hour:'numeric',minute:'2-digit'});
+const esperar=ms=>new Promise(r=>setTimeout(r,ms));
+function burbuja(texto, clase, h){ const d=document.createElement('div'); d.className='burbuja '+clase; d.textContent=texto; const s=document.createElement('span'); s.className='hora'; s.textContent=h||hora(); d.appendChild(s); chat.appendChild(d); bajar(); }
+function nota(texto, clase){ const d=document.createElement('div'); d.className=clase; d.textContent=texto; chat.appendChild(d); bajar(); }
+function bajar(){ chat.scrollTop=chat.scrollHeight; }
+function guardar(){ localStorage.setItem(CLAVE, JSON.stringify(estado)); }
+let ocupado=false;
+async function turnoCliente(){
+  const p=GUION[estado.paso];
+  if(!p){ terminar(); return; }
+  ocupado=true; btn.disabled=true;
+  if(p.sistema){ await esperar(500); nota(p.sistema,'sistema'); }
+  else for(const m of p.cliente){
+    est.textContent='escribiendo…'; const e=document.createElement('div'); e.className='escribiendo'; e.innerHTML='<i></i><i></i><i></i>'; chat.appendChild(e); bajar();
+    await esperar(900+Math.min(m.length*25,1800)); e.remove(); est.textContent='en línea'; burbuja(m,'in');
+  }
+  ocupado=false; btn.disabled=false; txt.focus();
+}
+function textoFinal(){
+  return 'Práctica de Andy para Redi (cancha de usos múltiples)\n\n'+estado.respuestas.map((r,i)=>`${i+1}. ${r.tema}\nCliente: ${r.cliente}\nAndy: ${r.respuesta}`).join('\n\n');
+}
+function terminar(){
+  txt.disabled=true; btn.disabled=true; est.textContent='últ. vez hoy';
+  const f=document.createElement('div'); f.className='final';
+  f.innerHTML='<b>¡Gracias, Andy! 🙌</b>Copia tus respuestas y pégalas en el chat con Reinier.<br><button id="copiar">Copiar mis respuestas</button><button class="sec" id="otra">Empezar de nuevo</button>';
+  chat.appendChild(f); bajar();
+  document.getElementById('copiar').onclick=async e=>{ try{ await navigator.clipboard.writeText(textoFinal()); e.target.textContent='¡Copiado! ✓'; }catch(_){ prompt('Copia este texto:', textoFinal()); } };
+  document.getElementById('otra').onclick=()=>{ if(confirmar()){ localStorage.removeItem(CLAVE); location.reload(); } };
+}
+function confirmar(){ return window.confirm('¿Borrar tus respuestas y empezar otra vez?'); }
+async function enviar(){
+  const t=txt.value.trim(); if(!t||ocupado) return;
+  const p=GUION[estado.paso]; if(!p) return;
+  burbuja(t,'out'); txt.value=''; ajustar();
+  // Andy puede mandar varios mensajes seguidos: el cliente contesta cuando ella deja de escribir 4 s
+  const previo=estado.respuestas.find(r=>r.paso===estado.paso);
+  if(previo) previo.respuesta+='\n'+t; else estado.respuestas.push({paso:estado.paso, tema:p.tema, cliente:p.sistema?p.sistema:p.cliente.join(' / '), respuesta:t});
+  guardar();
+  clearTimeout(window._sig); window._sig=setTimeout(siguiente, 4000);
+}
+async function siguiente(){ estado.paso++; guardar(); await turnoCliente(); }
+function ajustar(){ txt.style.height='auto'; txt.style.height=Math.min(txt.scrollHeight,140)+'px'; }
+txt.addEventListener('input',()=>{ ajustar(); if(window._sig){ clearTimeout(window._sig); if(estado.respuestas.find(r=>r.paso===estado.paso)) window._sig=setTimeout(siguiente,4000);} });
+txt.addEventListener('keydown',e=>{ if(e.key==='Enter'&&!e.shiftKey&&window.innerWidth>700){ e.preventDefault(); enviar(); } });
+btn.addEventListener('click',enviar);
+// Arranque: repinta lo ya contestado (si cerró la página) y sigue donde se quedó
+(async()=>{
+  nota('HOY','fecha');
+  nota('🔒 Esto es una práctica: contesta como lo harías normalmente en WhatsApp. Puedes mandar varios mensajes seguidos.','sistema');
+  for(let i=0;i<estado.paso && i<GUION.length;i++){
+    const p=GUION[i]; if(p.sistema) nota(p.sistema,'sistema'); else p.cliente.forEach(m=>burbuja(m,'in',' '));
+    const r=estado.respuestas.find(x=>x.paso===i); if(r) r.respuesta.split('\n').forEach(m=>burbuja(m,'out',' '));
+  }
+  const r=estado.respuestas.find(x=>x.paso===estado.paso);
+  if(r){ const p=GUION[estado.paso]; if(p.sistema) nota(p.sistema,'sistema'); else p.cliente.forEach(m=>burbuja(m,'in',' ')); r.respuesta.split('\n').forEach(m=>burbuja(m,'out',' ')); window._sig=setTimeout(siguiente,1500); }
+  else await turnoCliente();
+})();
+</script>
+</body>
+</html>
